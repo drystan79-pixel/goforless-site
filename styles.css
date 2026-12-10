@@ -30,10 +30,10 @@ svg { max-width: 100%; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 56px 20px 120px;
+  padding: 72px 20px 120px;
   color: #fff;
   background:
-    linear-gradient(180deg, rgba(8,40,52,0.58) 0%, rgba(8,40,52,0.42) 100%),
+    linear-gradient(180deg, rgba(8,40,52,0.74) 0%, rgba(8,40,52,0.66) 100%),
     url("https://images.unsplash.com/photo-1677148435742-0944b14dc134?auto=format&fit=crop&w=2000&q=75") center / cover no-repeat,
     linear-gradient(135deg, #123B4A 0%, #0B5565 55%, #087F83 100%);
 }
@@ -54,7 +54,7 @@ svg { max-width: 100%; }
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 800;
-  text-shadow: 0 2px 18px rgba(0,0,0,0.25);
+  text-shadow: 0 2px 22px rgba(0,0,0,0.45);
 }
 .hero h1 em {
   font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -63,7 +63,7 @@ svg { max-width: 100%; }
   letter-spacing: -0.01em;
   color: #DDF4F0;
 }
-.sub { margin: 0 auto 28px; max-width: 46ch; color: #F0FAF9; font-size: clamp(1rem, 2.2vw, 1.15rem); text-shadow: 0 1px 12px rgba(0,0,0,0.25); }
+.sub { margin: 0 auto 28px; max-width: 46ch; color: #F0FAF9; font-size: clamp(1rem, 2.2vw, 1.15rem); text-shadow: 0 1px 14px rgba(0,0,0,0.5); }
 
 .signup { width: 100%; max-width: 480px; margin: 0 auto; }
 .field {
