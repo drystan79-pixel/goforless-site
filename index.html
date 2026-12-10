@@ -3,91 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Go For Less | Find your next escape</title>
-<meta name="description" content="Go For Less is an upcoming iPhone app for finding holiday deals, saving the ones you like and planning trips with friends. Join the waitlist.">
-<meta property="og:title" content="Go For Less | Find your next escape">
-<meta property="og:description" content="Find holiday deals, save your favourites and plan trips with friends. Coming soon to iPhone.">
+<title>Go For Less | Dream Big. Pay Less.</title>
+<meta name="description" content="Go For Less is an upcoming iPhone app for finding holiday deals and planning trips with friends. Join the waitlist.">
+<meta property="og:title" content="Go For Less | Dream Big. Pay Less.">
+<meta property="og:description" content="Holiday deals and trips with friends. Coming soon to iPhone.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#123B4A">
+<meta name="theme-color" content="#0F3140">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23087F83'/%3E%3Cpath d='M32 12a14 14 0 0 0-14 14c0 10 14 26 14 26s14-16 14-26A14 14 0 0 0 32 12z' fill='%23fff'/%3E%3Ccircle cx='32' cy='26' r='5' fill='%23087F83'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="landing">
+  <main>
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DD3D5"/><stop offset="1" stop-color="#087F83"/></linearGradient></defs>
+      <path d="M32 4a20 20 0 0 0-20 20c0 14 20 36 20 36s20-22 20-36A20 20 0 0 0 32 4z" fill="url(#g)"/>
+      <circle cx="32" cy="24" r="8" fill="#fff"/>
+    </svg>
+    <h1>Go For Less</h1>
+    <p class="slogan">Dream Big. Pay Less.</p>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Go For Less home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6a18 18 0 0 0-18 18c0 13 18 34 18 34s18-21 18-34A18 18 0 0 0 32 6z" fill="#087F83"/><circle cx="32" cy="24" r="7" fill="#fff"/></svg>
-      Go For Less
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#honest">Our promise</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <div class="wrap">
-    <div class="hero">
-      <span class="eyebrow">Coming soon to iPhone</span>
-      <h1>Find your next escape.</h1>
-      <p>Browse holiday deals in one calm, simple app. Save the ones you love and plan trips with your friends. More travel, less cost.</p>
-      <a class="btn" href="https://forms.gle/asWbCZuQ6a7EjsjF8">Join the waitlist</a>
-      <small>One email when we launch. Unsubscribe any time.</small>
-    </div>
-
-    <section id="how">
-      <h2>How it works</h2>
-      <p class="lead">Go For Less brings holiday deals from different providers into one place, so you can compare and decide faster.</p>
-      <div class="cards">
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-          <h3>Discover</h3>
-          <p>Browse beach escapes, city breaks and snow trips. See the price basis, what's included and who the provider is.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
-          <h3>Save and get alerts <span class="soon">Coming soon</span></h3>
-          <p>Save favourites for later, and tell us what you're looking for so we can let you know when something fits.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.4 4.5 5.3"/></svg></div>
-          <h3>Plan together</h3>
-          <p>Start a trip, invite friends with a code, add deals and vote on your favourites. The group chat becomes a plan.</p>
-        </div>
+    <form class="signup" id="signup" novalidate>
+      <div class="field">
+        <label for="email" class="hp" style="position:absolute;left:-9999px">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" id="btn">Join the waitlist</button>
       </div>
-    </section>
+      <p class="note" id="note" role="status" aria-live="polite">One email when we launch. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+    </form>
 
-    <section id="honest">
-      <div class="honest">
-        <h2>Our promise: no hype</h2>
-        <p class="lead" style="margin-bottom:0">We would rather be clear than clever.</p>
-        <ul>
-          <li>Go For Less is not a travel agent. We link you to the provider, and you book with them.</li>
-          <li>Prices, dates and availability are set by providers and can change. Always check with the provider before you book.</li>
-          <li>We may earn a commission if you book through our links. It doesn't cost you extra. <a href="affiliate-disclosure.html">Read how this works</a>.</li>
-        </ul>
-      </div>
-    </section>
+    <ul class="pitches">
+      <li class="pitch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <h2>Find deals</h2>
+        <p>Browse holiday deals in one calm, simple place.</p>
+      </li>
+      <li class="pitch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+        <h2>Save and get alerts</h2>
+        <p>Keep your favourites and hear when a deal fits.</p>
+      </li>
+      <li class="pitch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.4 4.5 5.3"/></svg>
+        <h2>Plan with friends</h2>
+        <p>Invite your crew, share ideas and vote on where to go.</p>
+      </li>
+    </ul>
+  </main>
 
-    <div class="cta">
-      <h2>Be first to know when we launch</h2>
-      <p class="lead" style="margin:0 auto 20px">Join the waitlist and we will email you once, when the app is ready.</p>
-      <a class="btn" href="https://forms.gle/asWbCZuQ6a7EjsjF8">Join the waitlist</a>
-    </div>
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
+  <footer>
     <a href="privacy.html">Privacy</a>
     <a href="affiliate-disclosure.html">Affiliate disclosure</a>
     <a href="mailto:admin@goforless.app">Contact</a>
-    <p>Go For Less is a trading name. Offers shown on this site and in the app come from third-party providers. Details can change, so check with the provider before you book.</p>
-    <p>&copy; 2026 Go For Less. Brisbane, Australia.</p>
-  </div>
-</footer>
+    <div style="margin-top:8px">&copy; 2026 Go For Less. Brisbane, Australia.</div>
+  </footer>
+</div>
 
+<noscript><p style="text-align:center;padding:16px">To join the waitlist, email <a href="mailto:admin@goforless.app">admin@goforless.app</a>.</p></noscript>
+
+<script>
+(function () {
+  var ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSdfbbengIbU4_mRHw_YSLXSO5viN8efDs8wokbaL_N7XjlsRg/formResponse";
+  var form = document.getElementById("signup");
+  var email = document.getElementById("email");
+  var btn = document.getElementById("btn");
+  var note = document.getElementById("note");
+  var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function say(text, cls) { note.className = "note" + (cls ? " " + cls : ""); note.textContent = text; }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = email.value.trim();
+    if (form.elements["company"].value) { say("You're on the list. We'll email you once when we launch.", "ok"); return; } // spam trap
+    if (!pattern.test(value)) { say("Please enter a valid email address.", "err"); email.focus(); return; }
+    btn.disabled = true; btn.textContent = "Joining...";
+    var body = new URLSearchParams(); body.append("emailAddress", value);
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
+      .then(function () { form.reset(); say("You're on the list. We'll email you once when we launch.", "ok"); btn.textContent = "Joined"; })
+      .catch(function () { btn.disabled = false; btn.textContent = "Join the waitlist"; say("Something went wrong. Please try again, or email admin@goforless.app.", "err"); });
+  });
+})();
+</script>
 </body>
 </html>
