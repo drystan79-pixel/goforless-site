@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holiday deal | Go For Less</title>
+<meta name="description" content="A holiday package on Go For Less.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+<link rel="stylesheet" href="/css/browse.css">
+</head>
+<body class="deal-page">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Go For Less home">
+      <img class="brand-mark" src="/assets/logo-mark.svg" alt="" width="40" height="40">
+      <img class="brand-word" src="/assets/wordmark-lagoon.svg" alt="Go For Less" width="146" height="39">
+    </a>
+    <a class="btn-primary" data-waitlist href="#" target="_blank" rel="noopener">Get the app</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside class="app-banner">
+    <img src="/assets/logo-mark.svg" alt="" width="28" height="28">
+    <p>Save this deal and plan it with friends in the Go For Less app.</p>
+    <a data-waitlist href="#" target="_blank" rel="noopener">Get the app</a>
+  </aside>
+
+  <div class="deal-nav">
+    <a class="back-link" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      All deals
+    </a>
+    <button class="btn-outline share-btn" id="share" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      Share
+    </button>
+  </div>
+
+  <div id="deal" aria-busy="true">
+    <div class="gallery skeleton"><div class="photo g-main"></div></div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="disclosure">Go For Less may earn a commission when you book through some links. This never adds to the price you pay. <a href="/affiliate-disclosure.html">Read our affiliate disclosure</a>.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="mailto:admin@goforless.app">admin@goforless.app</a>
+    </nav>
+    <p class="copy">&copy; 2026 Go For Less. Brisbane, Australia.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobile-bar" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript><p class="wrap noscript">Please turn on JavaScript to see this deal, or email <a href="mailto:admin@goforless.app">admin@goforless.app</a>.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/deal.js"></script>
+</body>
+</html>
