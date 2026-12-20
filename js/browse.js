@@ -47,9 +47,9 @@
     var src = G.safeHttpsUrl(deal.image_url);
     if (src) {
       var img = el("img");
-      img.src = src;
       img.alt = "";
       img.loading = "lazy";
+      G.setPhoto(img, src, "(min-width: 980px) 384px, (min-width: 640px) 50vw, 100vw");
       img.decoding = "async";
       img.addEventListener("error", function () { img.remove(); });
       photo.appendChild(img);

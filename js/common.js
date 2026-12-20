@@ -31,6 +31,41 @@
     } catch (e) { return null; }
   }
 
+  // Photo hosts that resize on request. Their plain links serve the full original
+  // (often 8000px and several MB), which browsers shrink into a small box and show grainy.
+  var PHOTO_WIDTHS = [400, 800, 1200, 1600];
+
+  function sizedPhotoUrl(src, width) {
+    var u;
+    try { u = new URL(src); } catch (e) { return null; }
+    if (u.hostname === "images.pexels.com") {
+      u.searchParams.set("auto", "compress");
+      u.searchParams.set("cs", "tinysrgb");
+      u.searchParams.set("w", String(width));
+      u.searchParams.delete("h");
+      u.searchParams.delete("dpr");
+    } else if (u.hostname === "images.unsplash.com") {
+      u.searchParams.set("w", String(width));
+      u.searchParams.set("q", "80");
+      u.searchParams.delete("h");
+      u.searchParams.delete("dpr");
+      if (!u.searchParams.has("auto")) u.searchParams.set("auto", "format");
+    } else {
+      return null;
+    }
+    return u.href;
+  }
+
+  // Sets a sharp, right-sized photo: a 1600px fallback plus smaller versions the browser
+  // picks from for the box size and screen density (retina gets 2x). Other hosts are unchanged.
+  function setPhoto(img, src, sizes) {
+    var big = sizedPhotoUrl(src, 1600);
+    if (!big) { img.src = src; return; }
+    img.srcset = PHOTO_WIDTHS.map(function (w) { return sizedPhotoUrl(src, w) + " " + w + "w"; }).join(", ");
+    img.sizes = sizes;
+    img.src = big;
+  }
+
   // Same rule as the app: whole calendar days from today to the end date, in local time.
   function daysLeft(endsAt) {
     var end = new Date(endsAt);
@@ -131,7 +166,7 @@
   }
 
   window.GFL = {
-    cfg: cfg, INCLUSIONS: INCLUSIONS, ICONS: ICONS, el: el, safeHttpsUrl: safeHttpsUrl,
+    cfg: cfg, INCLUSIONS: INCLUSIONS, ICONS: ICONS, el: el, safeHttpsUrl: safeHttpsUrl, setPhoto: setPhoto,
     daysLeft: daysLeft, endsLabel: endsLabel, endsPill: endsPill, formatPrice: formatPrice,
     nightsLabel: nightsLabel, includedList: includedList, incIcon: incIcon, toast: toast,
     copyText: copyText, db: db, wireWaitlistLinks: wireWaitlistLinks

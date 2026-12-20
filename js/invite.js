@@ -37,7 +37,8 @@
     var src = G.safeHttpsUrl(d.photo_url);
     if (src) {
       var img = el("img");
-      img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      G.setPhoto(img, src, "(min-width: 980px) 200px, (min-width: 640px) 33vw, 50vw");
       img.addEventListener("error", function () { img.remove(); });
       photo.appendChild(img);
     }

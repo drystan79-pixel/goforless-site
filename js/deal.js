@@ -46,10 +46,10 @@
       var p = el("div", "photo " + (i === 0 ? "g-main" : "g-side"));
       if (src) {
         var img = el("img");
-        img.src = src;
         img.alt = i === 0 ? deal.title : "";
         img.decoding = "async";
         if (i > 0) img.loading = "lazy";
+        G.setPhoto(img, src, i === 0 ? "(min-width: 980px) 760px, 100vw" : "(min-width: 980px) 380px, 100vw");
         img.addEventListener("error", function () { img.remove(); });
         p.appendChild(img);
       }
