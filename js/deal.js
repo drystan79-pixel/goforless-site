@@ -181,12 +181,12 @@
     main.appendChild(el("h1", "deal-title", deal.title));
     main.appendChild(el("p", "deal-meta", place + " · " + G.nightsLabel(deal.nights)));
 
-    var desc = (deal.description || "").trim();
+    var desc = (deal.description || "").replace(/\r\n?/g, "\n").trim();
     var aboutSection = null;
     if (desc) {
       aboutSection = section("About this package");
       desc.split(/\n\s*\n/).forEach(function (para) {
-        aboutSection.appendChild(el("p", "deal-desc", para.trim()));
+        if (para.trim()) aboutSection.appendChild(el("p", "deal-desc", para.trim()));
       });
     }
     [renderIncluded(deal), aboutSection, renderGoodToKnow(deal)].forEach(function (s) {
