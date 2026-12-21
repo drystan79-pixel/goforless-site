@@ -142,12 +142,17 @@
   function renderPriceBox(deal, sellerUrl) {
     var box = el("aside", "price-box");
     box.setAttribute("aria-label", "Price");
+    var save = G.savingsPill(deal, "pb-save");
+    if (save) box.appendChild(save);
     box.appendChild(el("p", "pb-from", "from"));
     var price = el("p", "pb-price");
     price.appendChild(el("strong", null, G.formatPrice(deal.price_per_person)));
     price.appendChild(document.createTextNode(" per person"));
     box.appendChild(price);
     box.appendChild(el("p", "pb-total", "All-in · " + G.formatPrice(Number(deal.price_per_person) * 2) + " total for 2"));
+    var notes = el("div", "pb-notes");
+    G.priceNotes(deal, "pb-note-line").forEach(function (p) { notes.appendChild(p); });
+    box.appendChild(notes);
 
     box.appendChild(viewDealLink(sellerUrl, "btn-primary btn-block"));
 
@@ -247,7 +252,7 @@
 
     client
       .from("deals")
-      .select("slug,title,destination,country,nights,price_per_person,currency,inclusions,included_details,description,image_url,gallery_urls,ends_at,travel_start_date,travel_end_date,seller_name,partner_name,deal_url,affiliate_url")
+      .select("slug,title,destination,country,nights,price_per_person,currency,inclusions,included_details,description,image_url,gallery_urls,ends_at,travel_start_date,travel_end_date,seller_name,partner_name,deal_url,affiliate_url,savings_percent,pricing_basis,last_verified_at")
       .eq("slug", slug)
       .eq("is_public", true)
       .eq("status", "published")

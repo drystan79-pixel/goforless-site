@@ -12,7 +12,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
-<link rel="stylesheet" href="/css/browse.css?v=20261221">
+<link rel="stylesheet" href="/css/browse.css?v=20261222">
 </head>
 <body>
 <header class="top">
@@ -26,21 +26,29 @@
 </header>
 
 <main class="wrap">
-  <section class="intro">
-    <h1>Explore holiday packages</h1>
-    <p class="subtitle">Flights, stays and getaways from Australia, all in one calm, simple place.</p>
-
-    <label class="search" for="search">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <span class="visually-hidden">Search deals</span>
-      <input id="search" type="search" placeholder="Search destinations or deals" autocomplete="off" enterkeyhint="search">
-    </label>
-
-    <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" id="hero-img" alt="" decoding="async" fetchpriority="high">
+    <div class="hero-text">
+      <h1 id="hero-title">Explore holiday packages</h1>
+      <p class="hero-sub">Flights, stays and getaways from Australia, all in one calm, simple place.</p>
+    </div>
   </section>
 
+  <div class="filters" id="filters" role="group" aria-label="Filter deals"></div>
+
   <section aria-label="Deals">
-    <p class="result-count visually-hidden" id="count" role="status" aria-live="polite"></p>
+    <div class="list-head">
+      <p class="result-count" id="count" role="status" aria-live="polite"></p>
+      <label class="sort">
+        <span class="sort-label">Sort</span>
+        <select id="sort">
+          <option value="newest">Newest</option>
+          <option value="savings">Biggest savings</option>
+          <option value="price">Lowest price</option>
+        </select>
+        <svg class="sort-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
     <div class="grid" id="grid" aria-busy="true"></div>
     <div class="empty" id="empty" hidden></div>
   </section>
@@ -71,8 +79,8 @@
 <noscript><p class="wrap noscript">Please turn on JavaScript to browse deals, or email <a href="mailto:admin@goforless.app">admin@goforless.app</a>.</p></noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/js/config.js?v=20261221"></script>
-<script src="/js/common.js?v=20261221"></script>
-<script src="/js/browse.js?v=20261221"></script>
+<script src="/js/config.js?v=20261222"></script>
+<script src="/js/common.js?v=20261222"></script>
+<script src="/js/browse.js?v=20261222"></script>
 </body>
 </html>

@@ -76,7 +76,23 @@
     return Math.max(0, Math.round((endDay - today) / 86400000));
   }
 
-  function endsLabel(days) {
+  var AU_TZ = "Australia/Brisbane";
+
+  // "19 Nov 2027" (with year) or "21 Dec" (without), in Brisbane time.
+  function auDate(raw, withYear) {
+    var d = new Date(raw);
+    if (!raw || isNaN(d)) return null;
+    var opts = { day: "numeric", month: "short", timeZone: AU_TZ };
+    if (withYear) opts.year = "numeric";
+    return d.toLocaleDateString("en-AU", opts);
+  }
+
+  // More than 60 days away shows the date instead: "Ends 19 Nov 2027".
+  function endsLabel(days, endsAt) {
+    if (days > 60 && endsAt) {
+      var date = auDate(endsAt, true);
+      if (date) return "Ends " + date;
+    }
     if (days === 0) return "Ends today";
     if (days === 1) return "Ends tomorrow";
     return "Ends in " + days + " days";
@@ -88,8 +104,53 @@
     if (days == null) return null;
     var pill = el("span", "pill pill-ends" + (days <= 7 ? " urgent" : ""));
     pill.innerHTML = ICONS.clock;
-    pill.appendChild(document.createTextNode(endsLabel(days)));
+    pill.appendChild(document.createTextNode(endsLabel(days, endsAt)));
     return pill;
+  }
+
+  // ---------- Savings, departure city, price checked ----------
+
+  // Whole-number saving above 0, or null when blank or 0.
+  function savingsPercent(deal) {
+    var n = Math.round(Number(deal && deal.savings_percent));
+    return isFinite(n) && n > 0 ? n : null;
+  }
+
+  // Seafoam "-24%" pill, read out as "Save 24%". Null when there's no saving.
+  function savingsPill(deal, cls) {
+    var pct = savingsPercent(deal);
+    if (pct == null) return null;
+    var pill = el("span", cls || "save-pill");
+    var shown = el("span", null, "-" + pct + "%");
+    shown.setAttribute("aria-hidden", "true");
+    pill.appendChild(shown);
+    pill.appendChild(el("span", "visually-hidden", "Save " + pct + "%"));
+    return pill;
+  }
+
+  var DEPARTURE_CITIES = ["Brisbane", "Sydney", "Melbourne", "Adelaide", "Perth", "Canberra",
+    "Hobart", "Darwin", "Cairns", "Sunshine Coast", "Gold Coast"];
+
+  // The city after "from" in pricing_basis ("... 5 nights from Sydney, 3 to 13 Feb"),
+  // only if it's one of the known departure cities. Otherwise null.
+  function departureCity(pricingBasis) {
+    var m = /\bfrom\s+([^,;.()\d]+)/i.exec(String(pricingBasis || ""));
+    if (!m) return null;
+    var words = m[1].trim().toLowerCase().replace(/\s+/g, " ");
+    for (var i = 0; i < DEPARTURE_CITIES.length; i++) {
+      if (DEPARTURE_CITIES[i].toLowerCase() === words) return DEPARTURE_CITIES[i];
+    }
+    return null;
+  }
+
+  // "From Sydney. Prices vary by departure city." and "Price checked 21 Dec" (left out
+  // when last_verified_at is blank). Returns the lines as <p> elements with class `cls`.
+  function priceNotes(deal, cls) {
+    var city = departureCity(deal.pricing_basis);
+    var lines = [(city ? "From " + city + ". " : "") + "Prices vary by departure city."];
+    var checked = auDate(deal.last_verified_at, false);
+    if (checked) lines.push("Price checked " + checked);
+    return lines.map(function (text) { return el("p", cls, text); });
   }
 
   function formatPrice(amount) {
@@ -168,7 +229,8 @@
 
   window.GFL = {
     cfg: cfg, INCLUSIONS: INCLUSIONS, ICONS: ICONS, el: el, safeHttpsUrl: safeHttpsUrl, setPhoto: setPhoto,
-    daysLeft: daysLeft, endsLabel: endsLabel, endsPill: endsPill, formatPrice: formatPrice,
+    daysLeft: daysLeft, endsLabel: endsLabel, endsPill: endsPill, formatPrice: formatPrice, auDate: auDate,
+    savingsPercent: savingsPercent, savingsPill: savingsPill, departureCity: departureCity, priceNotes: priceNotes,
     nightsLabel: nightsLabel, includedList: includedList, incIcon: incIcon, toast: toast,
     copyText: copyText, db: db, wireWaitlistLinks: wireWaitlistLinks
   };
