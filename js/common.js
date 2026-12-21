@@ -33,31 +33,32 @@
 
   // Photo hosts that resize on request. Their plain links serve the full original
   // (often 8000px and several MB), which browsers shrink into a small box and show grainy.
-  var PHOTO_WIDTHS = [400, 800, 1200, 1600];
+  // Up to 2400px so a full-width photo stays sharp on a retina Mac (about 1160px x 2).
+  var PHOTO_WIDTHS = [400, 800, 1200, 1600, 2000, 2400];
+  // Size settings that may already be in a stored link; removed before ours are added.
+  var SIZE_PARAMS = ["w", "h", "width", "height", "dpr", "fit", "crop", "q", "cs", "auto", "fm"];
 
   function sizedPhotoUrl(src, width) {
     var u;
     try { u = new URL(src); } catch (e) { return null; }
-    if (u.hostname === "images.pexels.com") {
+    var host = u.hostname;
+    if (host !== "images.pexels.com" && host !== "images.unsplash.com") return null;
+    SIZE_PARAMS.forEach(function (k) { u.searchParams.delete(k); });
+    if (host === "images.pexels.com") {
       u.searchParams.set("auto", "compress");
       u.searchParams.set("cs", "tinysrgb");
       u.searchParams.set("w", String(width));
-      u.searchParams.delete("h");
-      u.searchParams.delete("dpr");
-    } else if (u.hostname === "images.unsplash.com") {
+    } else {
+      u.searchParams.set("auto", "format");
       u.searchParams.set("w", String(width));
       u.searchParams.set("q", "80");
-      u.searchParams.delete("h");
-      u.searchParams.delete("dpr");
-      if (!u.searchParams.has("auto")) u.searchParams.set("auto", "format");
-    } else {
-      return null;
     }
     return u.href;
   }
 
-  // Sets a sharp, right-sized photo: a 1600px fallback plus smaller versions the browser
-  // picks from for the box size and screen density (retina gets 2x). Other hosts are unchanged.
+  // Sets a sharp, right-sized photo: a 1600px fallback plus 400-2400px versions the browser
+  // picks from for the box size and screen density (retina gets 2x). `sizes` must give the
+  // width the photo needs to fill its box, crop included. Other hosts are unchanged.
   function setPhoto(img, src, sizes) {
     var big = sizedPhotoUrl(src, 1600);
     if (!big) { img.src = src; return; }
