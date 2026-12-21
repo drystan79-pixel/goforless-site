@@ -38,7 +38,7 @@
     if (src) {
       var img = el("img");
       img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-      G.setPhoto(img, src, "(min-width: 980px) 200px, (min-width: 640px) 33vw, 50vw");
+      G.setPhoto(img, src, "(min-width: 980px) 270px, (min-width: 640px) 45vw, 68vw");
       img.addEventListener("error", function () { img.remove(); });
       photo.appendChild(img);
     }

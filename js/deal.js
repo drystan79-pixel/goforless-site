@@ -38,6 +38,14 @@
     }).slice(0, 3);
   }
 
+  // The width each gallery photo needs to fill its box (crop included). The gallery spans the
+  // whole page (at most 1160px wide); on phones it's 260px tall, so photos fill it by height.
+  function gallerySizes(count, index) {
+    if (index > 0) return "(min-width: 1200px) 640px, 50vw";
+    if (count <= 1) return "(min-width: 1200px) 1160px, (min-width: 640px) calc(100vw - 40px), 130vw";
+    return "(min-width: 1200px) 780px, (min-width: 640px) 66vw, 130vw";
+  }
+
   function renderGallery(deal) {
     var photos = photosOf(deal);
     var gallery = el("div", "gallery count-" + Math.max(1, photos.length));
@@ -49,7 +57,7 @@
         img.alt = i === 0 ? deal.title : "";
         img.decoding = "async";
         if (i > 0) img.loading = "lazy";
-        G.setPhoto(img, src, i === 0 ? "(min-width: 980px) 760px, 100vw" : "(min-width: 980px) 380px, 100vw");
+        G.setPhoto(img, src, gallerySizes(photos.length, i));
         img.addEventListener("error", function () { img.remove(); });
         p.appendChild(img);
       }

@@ -49,7 +49,7 @@
       var img = el("img");
       img.alt = "";
       img.loading = "lazy";
-      G.setPhoto(img, src, "(min-width: 980px) 384px, (min-width: 640px) 50vw, 100vw");
+      G.setPhoto(img, src, "(min-width: 980px) 520px, (min-width: 640px) 68vw, 135vw");
       img.decoding = "async";
       img.addEventListener("error", function () { img.remove(); });
       photo.appendChild(img);
