@@ -10,6 +10,7 @@
   var filtersEl = document.getElementById("filters");
   var sortEl = document.getElementById("sort");
 
+  // Used only if the settings (settings.js) can't be read.
   var HERO_PHOTO = "https://images.pexels.com/photos/37943870/pexels-photo-37943870.jpeg";
   var CARD_SIZES = "(min-width: 980px) 520px, (min-width: 640px) 68vw, 135vw";
   var PRICE_LIMITS = [1500, 2000, 2500, 3000];
@@ -336,7 +337,8 @@
     var img = document.getElementById("hero-img");
     if (!img) return;
     // Full page width (at most 1160px). On phones the 300px height decides, so it needs more width.
-    G.setPhoto(img, HERO_PHOTO, "(min-width: 1200px) 1160px, (min-width: 640px) calc(100vw - 40px), 160vw");
+    var site = window.GFL_SITE;
+    G.setPhoto(img, (site && site.bannerPhoto) || HERO_PHOTO, "(min-width: 1200px) 1160px, (min-width: 640px) calc(100vw - 40px), 160vw");
   }
 
   function renderSkeletons() {
@@ -379,8 +381,13 @@
       img.addEventListener("error", function () { img.remove(); });
       photo.appendChild(img);
     }
-    var ends = G.endsPill(deal.ends_at);
-    if (ends) photo.appendChild(ends);
+    // "Ends in" only when 14 days or fewer are left, always in coral.
+    var days = G.daysLeft(deal.ends_at);
+    if (days != null && days <= 14) {
+      var ends = G.endsPill(deal.ends_at);
+      ends.classList.add("urgent");
+      photo.appendChild(ends);
+    }
     photo.appendChild(priceRow(deal));
     link.appendChild(photo);
 
@@ -388,7 +395,6 @@
     body.appendChild(el("h3", "card-title", deal.title || ""));
     var place = [deal.destination, deal.country].filter(Boolean).join(", ");
     body.appendChild(el("p", "card-meta", place + " · " + G.nightsLabel(deal.nights)));
-
     var incs = G.includedList(deal);
     if (incs.length) {
       var incRow = el("ul", "incs");
@@ -401,20 +407,9 @@
       });
       body.appendChild(incRow);
     }
-    var notes = el("div", "card-notes");
-    G.priceNotes(deal, "card-note").forEach(function (p) { notes.appendChild(p); });
-    body.appendChild(notes);
 
     link.appendChild(body);
     card.appendChild(link);
-
-    var heart = el("button", "heart");
-    heart.type = "button";
-    heart.setAttribute("aria-label", "Save " + (deal.title || "deal"));
-    heart.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>';
-    heart.addEventListener("click", function () { G.toast("Save deals in the app"); });
-    card.appendChild(heart);
-
     return card;
   }
 

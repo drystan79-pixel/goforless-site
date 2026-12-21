@@ -12,7 +12,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
-<link rel="stylesheet" href="/css/browse.css?v=20261222">
+<!-- Site settings (edit settings.js). No version number, so edits show up straight away. -->
+<script src="/settings.js"></script>
+<script src="/js/settings-apply.js?v=20261225"></script>
+<link rel="stylesheet" href="/css/browse.css?v=20261225">
 </head>
 <body>
 <header class="top">
@@ -30,15 +33,19 @@
     <img class="hero-img" id="hero-img" alt="" decoding="async" fetchpriority="high">
     <div class="hero-text">
       <h1 id="hero-title">Explore holiday packages</h1>
-      <p class="hero-sub">Flights, stays and getaways from Australia, all in one calm, simple place.</p>
+      <p class="hero-sub" id="hero-sub">Flights, stays and getaways from Australia, all in one calm, simple place.</p>
     </div>
+    <script>window.GFL_SITE && window.GFL_SITE.applyBannerText();</script>
   </section>
 
   <div class="filters" id="filters" role="group" aria-label="Filter deals"></div>
 
   <section aria-label="Deals">
     <div class="list-head">
-      <p class="result-count" id="count" role="status" aria-live="polite"></p>
+      <div class="count-wrap">
+        <p class="result-count" id="count" role="status" aria-live="polite"></p>
+        <p class="count-note">Prices are per person and vary by departure city.</p>
+      </div>
       <label class="sort">
         <span class="sort-label">Sort</span>
         <select id="sort">
@@ -74,13 +81,11 @@
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
 <noscript><p class="wrap noscript">Please turn on JavaScript to browse deals, or email <a href="mailto:admin@goforless.app">admin@goforless.app</a>.</p></noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/js/config.js?v=20261222"></script>
-<script src="/js/common.js?v=20261222"></script>
-<script src="/js/browse.js?v=20261222"></script>
+<script src="/js/config.js?v=20261225"></script>
+<script src="/js/common.js?v=20261225"></script>
+<script src="/js/browse.js?v=20261225"></script>
 </body>
 </html>

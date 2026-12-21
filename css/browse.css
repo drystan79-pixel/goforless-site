@@ -8,6 +8,8 @@
   --coral-text: #C2412F; /* "Ends in" when 7 days or fewer */
   --skeleton: #EEF2F1;
   --seafoam: #2DD4BF; /* savings pills */
+  --seafoam-text: #133C3B; /* text on savings pills */
+  --banner-pos: 50% 68%; /* where the banner photo is centred */
   --gutter: 20px;
   --radius-photo: 18px;
 }
@@ -66,12 +68,12 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
   height: 360px; border-radius: 22px; background: var(--lagoon);
   display: flex; align-items: flex-end;
 }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--banner-pos); }
 .hero::after {
   /* Lagoon fade behind the words, strongest bottom left. */
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(to top right, rgba(19,60,59,0.92) 0%, rgba(19,60,59,0.62) 32%, rgba(19,60,59,0.18) 62%, rgba(19,60,59,0) 80%);
+    linear-gradient(to top right, color-mix(in srgb, var(--lagoon) 92%, transparent) 0%, color-mix(in srgb, var(--lagoon) 62%, transparent) 32%, color-mix(in srgb, var(--lagoon) 18%, transparent) 62%, color-mix(in srgb, var(--lagoon) 0%, transparent) 80%);
 }
 .hero-text { position: relative; z-index: 1; padding: 44px; max-width: 760px; color: #FFFFFF; }
 .hero h1 { font-size: 54px; line-height: 1.05; color: #FFFFFF; }
@@ -79,7 +81,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
 @media (max-width: 639px) {
   .hero { height: 300px; }
   .hero::after {
-    background: linear-gradient(to top, rgba(19,60,59,0.94) 0%, rgba(19,60,59,0.7) 38%, rgba(19,60,59,0.2) 68%, rgba(19,60,59,0) 85%);
+    background: linear-gradient(to top, color-mix(in srgb, var(--lagoon) 94%, transparent) 0%, color-mix(in srgb, var(--lagoon) 70%, transparent) 38%, color-mix(in srgb, var(--lagoon) 20%, transparent) 68%, color-mix(in srgb, var(--lagoon) 0%, transparent) 85%);
   }
   .hero-text { padding: 22px; }
   .hero h1 { font-size: 34px; }
@@ -118,7 +120,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
   position: absolute; top: calc(100% + 8px); left: 0; z-index: 30;
   width: 320px; max-width: calc(100vw - 40px);
   background: #FFFFFF; border: 1.5px solid var(--outline); border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(19,60,59,0.16);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--lagoon) 16%, transparent);
   padding: 18px 18px 14px;
 }
 .fpanel.align-right { left: auto; right: 0; }
@@ -139,13 +141,13 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
   color: var(--lagoon); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;
 }
 .btn-text:disabled { color: var(--muted); opacity: 0.6; text-decoration: none; cursor: default; }
-.fbackdrop { position: fixed; inset: 0; z-index: 40; background: rgba(19,60,59,0.45); }
+.fbackdrop { position: fixed; inset: 0; z-index: 40; background: color-mix(in srgb, var(--lagoon) 45%, transparent); }
 @media (max-width: 639px) {
   .fpanel {
     position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 41;
     width: auto; max-width: none; border-radius: 22px 22px 0 0; border-bottom: 0;
     padding: 22px var(--gutter) calc(16px + env(safe-area-inset-bottom));
-    box-shadow: 0 -8px 32px rgba(19,60,59,0.2);
+    box-shadow: 0 -8px 32px color-mix(in srgb, var(--lagoon) 20%, transparent);
   }
   .fpanel.align-right { right: 0; }
   .fopts { max-height: 55vh; }
@@ -155,7 +157,9 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
 
 /* ---------- Count and sort ---------- */
 .list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.count-wrap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
 .result-count { margin: 0; font-weight: 600; white-space: nowrap; }
+.count-note { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .sort { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.95rem; }
 .sort select {
   appearance: none; -webkit-appearance: none;
@@ -165,6 +169,12 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
   font: inherit; font-weight: 600; cursor: pointer;
 }
 .sort select:hover { border-color: var(--teal); }
+@media (max-width: 639px) {
+  /* Phones: the price note goes on its own line under the count and sort. */
+  .list-head { flex-wrap: wrap; }
+  .count-wrap { display: contents; }
+  .count-note { order: 3; flex-basis: 100%; }
+}
 @media (max-width: 420px) {
   /* Small phones: the word "Sort" is read out but not shown, so everything fits on one line. */
   .sort-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -172,7 +182,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
 .sort-arrow { position: absolute; right: 14px; width: 16px; height: 16px; pointer-events: none; fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Grid and cards ---------- */
-.grid { display: grid; grid-template-columns: 1fr; gap: 28px 24px; padding: 20px 0 8px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 40px 24px; padding: 20px 0 8px; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -190,7 +200,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
   background: #FFFFFF; color: var(--lagoon);
   border-radius: 999px; padding: 6px 11px;
   font-size: 0.8rem; font-weight: 600; line-height: 1.2;
-  box-shadow: 0 1px 4px rgba(19,60,59,0.14);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--lagoon) 14%, transparent);
 }
 .pill svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .pill-ends { top: 12px; left: 12px; }
@@ -203,36 +213,23 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
 }
 .price-pill {
   position: relative; z-index: 1; display: inline-block;
-  height: 48px; line-height: 48px; padding: 0 17px; border-radius: 24px;
+  height: 40px; line-height: 40px; padding: 0 15px; border-radius: 20px;
   background: #FFFFFF; color: var(--lagoon); white-space: nowrap;
 }
-.pp-small { font-size: 15px; color: var(--muted); }
-.pp-amount { font-size: 25px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.pp-small { font-size: 14px; color: var(--muted); }
+.pp-amount { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .save-pill {
-  display: inline-block; height: 34px; line-height: 34px;
-  margin-left: -26px; padding: 0 13px 0 34px; border-radius: 0 17px 17px 0;
-  background: var(--seafoam); color: var(--lagoon);
-  font-size: 16px; font-weight: 700; white-space: nowrap;
+  display: inline-block; height: 30px; line-height: 30px;
+  margin-left: -22px; padding: 0 12px 0 30px; border-radius: 0 15px 15px 0;
+  background: var(--seafoam); color: var(--seafoam-text);
+  font-size: 15px; font-weight: 700; white-space: nowrap;
 }
-
-.heart {
-  position: absolute; top: 6px; right: 6px; z-index: 2;
-  width: 44px; height: 44px; display: grid; place-items: center;
-  background: transparent; border: 0; padding: 0; cursor: pointer;
-}
-.heart::before {
-  content: ""; position: absolute; width: 36px; height: 36px; border-radius: 50%;
-  background: #FFFFFF; box-shadow: 0 1px 4px rgba(19,60,59,0.14);
-}
-.heart svg { position: relative; width: 18px; height: 18px; fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-linejoin: round; }
 
 .card-body { padding: 12px 2px 0; }
-.card-title { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
-.card-meta { margin: 3px 0 0; color: var(--muted); font-size: 0.92rem; }
+.card-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.card-meta { margin: 3px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
 .incs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding: 0; }
 .inc-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 500; }
-.card-notes { margin-top: 10px; }
-.card-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .inc { display: inline-flex; }
 .inc svg { width: 20px; height: 20px; fill: none; stroke: var(--teal); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -281,7 +278,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
   background: var(--lagoon); color: #FFFFFF;
   padding: 12px 20px; border-radius: 999px;
   font-weight: 600; font-size: 0.95rem;
-  box-shadow: 0 8px 24px rgba(19,60,59,0.25);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--lagoon) 25%, transparent);
   transition: opacity .2s ease, transform .2s ease;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -382,7 +379,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-s
 .pb-save {
   position: absolute; top: 20px; right: 20px;
   height: 32px; line-height: 32px; padding: 0 13px; border-radius: 999px;
-  background: var(--seafoam); color: var(--lagoon); font-size: 15px; font-weight: 700; white-space: nowrap;
+  background: var(--seafoam); color: var(--seafoam-text); font-size: 15px; font-weight: 700; white-space: nowrap;
 }
 .pb-notes { margin-bottom: 6px; }
 .pb-notes .pb-note-line { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
